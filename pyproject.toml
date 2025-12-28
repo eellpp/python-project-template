@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "project-template"
+version = "0.1.0"
+description = "FastAPI project template with pytest, ruff, and black."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+dependencies = [
+  "fastapi>=0.109",
+  "uvicorn[standard]>=0.23",
+  "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.3",
+  "ruff>=0.2.0",
+]
+test = [
+  "pytest>=7.4",
+  "httpx>=0.25",
+  "pytest-asyncio>=0.21",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-select = ["I"]
+exclude = ["venv", ".venv"]
+
+[tool.ruff.lint]
+# Basic rule families:
+# E,F = pycodestyle/pyflakes (errors)
+# I   = isort (import sorting)
+# B   = bugbear (common bugs)
+# UP  = pyupgrade (modern Python idioms)
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["project_template"]
+force-single-line = true
+lines-after-imports = 2
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
